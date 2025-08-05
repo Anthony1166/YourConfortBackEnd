@@ -1,0 +1,15 @@
+Para poder utilizar el Eliminar Inmueble, si es la primera vez que creas la BD
+no teva a dejar elimnar, te saldra error, la unica solucion que encontre fue
+alterar la tabla de contrato despues de crearla para que se borre en cascada.
+
+Script para borrar en cascada el contrato.
+el constraint, aparece en el error. solo cambialo por el que aparece aqui abajo.
+"ERROR: update o delete en «reserva» viola la llave foránea «fkewwpj95bogqgy1a6949rj3q94» en la tabla «contrato»"
+
+
+------ SCRIPT --- REEMPLAZA EL CONSTRAINT CON EL TUYO DE TU ERROR Y FUNCIONARA----
+ALTER TABLE contrato
+DROP CONSTRAINT fkewwpj95bogqgy1a6949rj3q94;
+
+ALTER TABLE contrato
+ADD CONSTRAINT fkewwpj95bogqgy1a6949rj3q94 FOREIGN KEY (reserva_id) REFERENCES reserva(id_reserva) ON DELETE CASCADE;
